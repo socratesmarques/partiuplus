@@ -26,7 +26,7 @@ def test_migrations_and_daily_rotation_with_postgres(monkeypatch):
             get_db()
             .execute("SELECT count(*) AS total FROM challenges")
             .fetchone()["total"]
-            == 3
+            == 9
         )
         assert [
             challenges.daily_challenge(start + timedelta(days=i)).subject

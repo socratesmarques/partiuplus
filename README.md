@@ -2,13 +2,13 @@
 
 O Partiu+ é uma plataforma educacional gamificada para estudantes do Partiu IF, com foco inicial no IFCE Campus Maranguape. A proposta é oferecer atividades curtas, feedback e oportunidades de explorar conteúdos de Física, Química e Computação em um campus virtual.
 
-**LSD** é o mascote robô do Partiu+. Ele recebe quem chega ao dashboard e poderá apresentar atividades e oferecer dicas ao longo da jornada. A identidade visual e o ícone do aplicativo são provisórios. A logo oficial está pendente.
+**LSD** é o mascote robô do Partiu+. Ele recebe quem chega ao dashboard e apresenta o guia de exploração da jornada. A identidade visual e o ícone do aplicativo são provisórios. A logo oficial está pendente.
 
 ## Estado do projeto
 
-A versão **0.1.0** inclui o dashboard, a navegação principal e um desafio por dia em rodízio entre três atividades de Física, Química e Computação. É possível errar, ler uma dica e tentar de novo. A primeira resposta correta rende XP naquele dia, e cada 100 XP acrescentam um nível.
+A versão **1.0.0** reúne o percurso individual do estudante e uma missão em dupla no mesmo dispositivo. O guia do LSD pode ser pulado e reaberto. O catálogo tem nove desafios em rodízio, com dicas, novas tentativas e XP pela primeira conclusão do dia. Cada 100 XP acrescentam um nível. Ao atualizar a versão anterior, as novas atividades entram no rodízio a partir do dia seguinte, no horário do Ceará.
 
-O campus já tem uma prévia dos laboratórios. Onboarding, exploração do mapa, segredos, salas em RPG e notificações continuam no roadmap. O protótipo usa conteúdo fictício e pode ser explorado sem conta.
+Na praça do campus, entre nos três laboratórios. Ajuste o tempo de viagem de um carrinho, a concentração de uma solução ou o tamanho de um painel de bits. Converse com os docentes fictícios, resolva suas perguntas e examine os objetos para completar o caderno de selos e curiosidades. A biblioteca acompanha os experimentos com leituras curtas. No refúgio, cada ficha conquistada em um laboratório pode ser trocada por sua decoração. A missão em dupla alterna dois participantes no mesmo aparelho e concede a medalha de cooperação.
 
 ## Como executar
 
@@ -19,15 +19,21 @@ O campus já tem uma prévia dos laboratórios. Onboarding, exploração do mapa
 3. Abra [http://localhost:8080](http://localhost:8080). Se a porta estiver ocupada, defina `PARTIU_PORT` no `.env` e use a porta escolhida.
 4. Use `docker compose ps --all` para verificar o estado e `docker compose down` para encerrar os serviços e preservar o banco.
 
-Em navegadores compatíveis, a opção de instalação fica no menu do navegador. Após a primeira visita conectada, a PWA pode abrir a interface, a prévia do campus e o progresso disponível naquele navegador sem internet. Consultar e responder o desafio exige conexão. O Compose local publica apenas o Caddy em loopback. Uma futura implantação externa requer domínio, portas públicas para HTTPS e configuração própria do banco.
+Em navegadores compatíveis, a opção de instalação fica no menu do navegador. Após a primeira visita conectada, a PWA pode abrir os laboratórios, a biblioteca e o progresso disponível naquele navegador sem internet. Consultar e responder o desafio exige conexão. O Compose local publica apenas o Caddy em loopback. Uma futura implantação externa requer domínio, portas públicas para HTTPS e configuração própria do banco.
 
 ## Organização
 
-- `frontend/src/app/` reúne a navegação, a apresentação do LSD e a prévia do campus. `frontend/src/features/` separa o desafio diário e o progresso.
+- `frontend/src/app/` reúne a navegação e a apresentação do LSD. `frontend/src/features/` separa desafios, progresso, exploração e campus.
 - `backend/partiu/` reúne a API Flask e as migrações SQL em `migrations/`. Adicione futuras alterações de esquema e catálogo em novas migrações numeradas.
 - `infra/` contém a configuração do Caddy e a imagem que compila e serve a interface. `compose.yaml` conecta os serviços.
 
-A API oferece `GET /api/health`, `GET /api/challenges/today` e `POST /api/challenges/today/answer`. A data do desafio segue o horário do Ceará. Na versão local, o PostgreSQL guarda o catálogo e o Flask confere as respostas. O navegador guarda apenas a data e o XP de cada conclusão. Limpar os dados do site apaga o progresso daquele navegador. O service worker guarda apenas os arquivos públicos da interface e deixa todas as chamadas à API fora do cache.
+A API oferece `GET /api/health`, `GET /api/challenges/today` e `POST /api/challenges/today/answer`. A data do desafio segue o horário do Ceará. Na versão local, o PostgreSQL guarda o catálogo e o Flask confere as respostas. O navegador guarda datas e XP das conclusões, preferências, selos, descobertas e personalização. A versão 1.0 lê o progresso da 0.1. Limpar os dados do site apaga o progresso daquele navegador. O service worker guarda apenas os arquivos públicos da interface e deixa todas as chamadas à API fora do cache.
+
+## Lembretes opcionais
+
+Em **Lembretes de missão**, escolha uma frequência diária ou semanal e conceda a permissão do navegador. A primeira entrega vence após o intervalo escolhido. Para cancelar, use **Desativar lembretes**. O aplicativo pode ser usado com os avisos desligados. Em dispositivos Apple que exigem instalação, abra a PWA pela tela inicial.
+
+O serviço Compose `reminders` verifica as entregas vencidas a cada 30 segundos e usa Web Push sem conteúdo pessoal. O servidor e o serviço de push precisam estar acessíveis para entrega. O banco armazena a chave VAPID da instalação, o endereço de entrega de cada adesão, a frequência, o próximo envio e um resumo criptográfico do token de gerenciamento. O cancelamento remove a inscrição. Endereços expirados são removidos e falhas transitórias têm tentativas espaçadas. Trate backups do PostgreSQL como privados. Para uma implantação, defina `VAPID_SUBJECT` com um contato válido e configure HTTPS. A configuração local usa um e-mail de exemplo. Na implantação, use um endereço monitorado com o prefixo `mailto:`.
 
 ## Como validar
 
@@ -50,6 +56,8 @@ python -m ruff check .
 python -m pytest
 ```
 
+O teste de aceitação em `tests/browser/check_journey.py` usa Playwright para Python e Chromium. Com o Compose em execução, instale `playwright` em um ambiente de teste, execute `python -m playwright install chromium` e rode o arquivo. Para outra porta, defina `PARTIU_TEST_URL`. O teste simula as permissões de notificação e o serviço de entrega do dispositivo.
+
 ## Decisões de produto
 
 - **Dashboard divertido e acolhedor.** A tela inicial dá destaque ao desafio do dia, às novidades e ao progresso individual, com acesso fácil às próximas atividades.
@@ -71,27 +79,15 @@ python -m pytest
 | Aplicação instalável | PWA para instalação em dispositivos compatíveis e acesso offline a conteúdo selecionado |
 | Infraestrutura | Docker para empacotar os serviços e Caddy para HTTPS e proxy reverso |
 
-## Roadmap incremental
+## Entregas e piloto
 
-| Etapa | Entrega prevista |
+| Versão ou etapa | Situação |
 | --- | --- |
-| 1. Base técnica e protótipo | Entregue na 0.1.0. Dashboard navegável, API, banco, PWA e primeiro fluxo de desafio com feedback e progresso local. |
-| 2. Primeira experiência de estudo | Ampliar o repertório de desafios e adicionar o onboarding opcional. Validar o percurso em celular e por teclado. |
-| 3. Campus virtual | Começar com uma área explorável e um segredo. Ampliar para os três laboratórios e salas de aula com diálogos em RPG. Integrar representações de professores após as autorizações. |
-| 4. Instalação e notificações | Ampliar a validação da PWA em dispositivos e implementar os controles de adesão, frequência e desativação dos avisos. |
-| 5. Piloto no IFCE Campus Maranguape | Realizar as validações de privacidade, acessibilidade e conteúdo antes do uso com estudantes. Ajustar a experiência a partir do retorno do piloto. |
+| 0.1.0 | Base técnica, PWA, estação de missões, desafios diários e progresso individual. |
+| 1.0.0 | Guia opcional, ampliação do catálogo, mapa com três laboratórios, salas em RPG, segredos, biblioteca, avatares, refúgio, fichas fictícias, missão em dupla e avisos por adesão. |
+| Piloto no IFCE Campus Maranguape | Pendente de revisão pedagógica, de acessibilidade e de privacidade com a instituição e de testes em aparelhos da comunidade. |
 
-As etapas indicam uma ordem de entrega. Datas, critérios de participação no piloto e detalhes de infraestrutura ainda serão definidos.
-
-## Ideias propostas para avaliação
-
-- Biblioteca virtual com materiais de estudo e desafios de leitura.
-- Avatares personalizáveis e itens cosméticos desbloqueados em atividades.
-- Loja de itens cosméticos com moeda fictícia conquistada em atividades e sem compras com dinheiro real.
-- Espaço virtual personalizável com decorações obtidas ao explorar o campus.
-- Missões colaborativas com objetivos de aprendizagem da turma.
-- XP, níveis e medalhas como formas opcionais de visualizar o progresso.
-- Primeira missão guiada pelo LSD como formato do onboarding.
+A logo definitiva e a participação de professores reais dependem de decisões futuras. Os personagens e espaços desta versão são ficcionais.
 
 ## Privacidade e acessibilidade
 

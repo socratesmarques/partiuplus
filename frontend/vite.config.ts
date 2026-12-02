@@ -36,6 +36,7 @@ export default defineConfig({
         ],
       },
       workbox: {
+        importScripts: ['/avisos.js'],
         globPatterns: ['**/*.{js,css,html,png,webp,woff2,webmanifest}'],
         navigateFallbackDenylist: [/^\/api(?:\/|$)/],
       },

@@ -1,0 +1,70 @@
+export const rooms = [
+  {
+    id: 'fisica',
+    name: 'Física',
+    place: 'Oficina de movimento',
+    teacher: 'Lia',
+    style: 'lilac',
+    tool: 'Carrinho de teste',
+    intro:
+      'Nosso carrinho percorre 2 metros a cada segundo. Mude o tempo de viagem e acompanhe a distância.',
+    unit: 'Tempo em segundos',
+    max: 8,
+    output: (n: number) => n * 2 + ' m percorridos',
+    question:
+      'Se o tempo de viagem dobrar e a velocidade continuar igual, o que acontece com a distância?',
+    options: ['Fica igual', 'Também dobra'],
+    correct: 1,
+    hint: 'Compare a leitura de 2 segundos com a de 4 segundos.',
+    reason:
+      'A distância é a velocidade multiplicada pelo tempo. Duas vezes o tempo rende duas vezes o percurso.',
+    object: 'Examinar a roda do carrinho',
+    secret: 'Marca na roda',
+    fact: 'Uma marca na roda ajuda a contar voltas. Sabendo o comprimento da volta, dá para estimar a distância percorrida.',
+  },
+  {
+    id: 'quimica',
+    name: 'Química',
+    place: 'Ateliê das misturas',
+    teacher: 'Nilo',
+    style: 'peach',
+    tool: 'Bancada de soluções',
+    intro:
+      'Cada medida contém 2 g de sal. Ajuste a quantidade dissolvida em uma solução de volume final igual a 1 litro.',
+    unit: 'Medidas de sal',
+    max: 8,
+    output: (n: number) => n * 2 + ' g/L',
+    question:
+      'Com o mesmo volume final, qual solução tem maior concentração de sal?',
+    options: ['A de quatro medidas', 'A de duas medidas'],
+    correct: 0,
+    hint: 'Compare quantos gramas de sal há em cada litro.',
+    reason: 'Mais soluto no mesmo volume de solução aumenta a concentração.',
+    object: 'Ler a etiqueta do frasco',
+    secret: 'A letra da bancada',
+    fact: 'O L maiúsculo também é símbolo de litro. Ele ajuda a distinguir a unidade do algarismo 1.',
+  },
+  {
+    id: 'computacao',
+    name: 'Computação',
+    place: 'Estúdio de algoritmos',
+    teacher: 'Cora',
+    style: 'mint',
+    tool: 'Memória de luzes',
+    intro:
+      'Cada luz pode estar acesa ou apagada. Escolha quantas luzes usar e veja quantas combinações o painel comporta.',
+    unit: 'Número de luzes',
+    max: 6,
+    output: (n: number) => 2 ** n + ' combinações',
+    question: 'Ao acrescentar uma luz ao painel, o número de combinações…',
+    options: ['Aumenta em uma unidade', 'Dobra'],
+    correct: 1,
+    hint: 'Para cada combinação antiga, a luz nova pode estar acesa ou apagada.',
+    reason:
+      'Cada bit extra oferece duas escolhas para cada combinação que já existia.',
+    object: 'Inspecionar o painel',
+    secret: 'O zero também conta',
+    fact: 'Todas as luzes apagadas formam uma combinação válida. Três bits representam oito padrões, incluindo o zero.',
+  },
+] as const
+export type Room = (typeof rooms)[number]

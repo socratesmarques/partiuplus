@@ -4,6 +4,7 @@ x-api: &api
   image: partiuplus-api:local
   build: ./backend
   environment:
+    VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:partiuplus@example.org}
     PGHOST: db
     PGPORT: "5432"
     PGDATABASE: partiuplus
@@ -44,6 +45,14 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  reminders:
+    <<: *api
+    command: ["flask", "--app", "partiu", "deliver-reminders"]
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
 
   web:
     build:

@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { AudioLines, Zap } from 'lucide-react'
-import { CampusPreview } from './CampusPreview'
+import { Campus } from '../features/campus/Campus'
+import { Club } from '../features/campus/Club'
+import { Guide } from '../features/exploration/Guide'
+import { Reminders } from '../features/exploration/Reminders'
 import { Hero } from './Hero'
 import { Brand, Navigation } from './Navigation'
 import { DailyCard } from '../features/challenge/DailyCard'
@@ -53,6 +56,7 @@ export function App() {
         </header>
         <main id="conteudo" tabIndex={-1} className="dashboard">
           <Hero />
+          <Guide />
           <div className="missions-layout">
             <DailyCard
               daily={daily}
@@ -65,7 +69,9 @@ export function App() {
             />
             <ProgressCard progress={progress} persistent={persistent} />
           </div>
-          <CampusPreview />
+          <Campus />
+          <Club />
+          <Reminders />
         </main>
       </div>
       {activeChallenge && (

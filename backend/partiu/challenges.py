@@ -60,9 +60,10 @@ def daily_challenge(day):
             """
         SELECT id, subject, title, summary, prompt, options, correct_option,
                hint, explanation, minutes, xp
-        FROM challenges
+        FROM challenges WHERE available_from <= %s
         ORDER BY position
-        """
+        """,
+            (day,),
         )
         .fetchall()
     )

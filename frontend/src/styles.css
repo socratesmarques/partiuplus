@@ -533,3 +533,224 @@
     transition-duration: 0.01ms !important;
   }
 }
+.guide-panel,
+.notebook,
+.campus-map {
+  border: 1px solid var(--color-line);
+  border-radius: 1.2rem;
+  background: var(--color-paper);
+  padding: 1.1rem;
+}
+.guide-panel {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+  background: #eef3df;
+  flex-wrap: wrap;
+}
+.guide-panel > div:first-of-type {
+  flex: 1 1 16rem;
+}
+.guide-panel h2,
+.lab-content h3,
+.notebook h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.guide-panel p,
+.notebook p,
+.lab-content p {
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.guide-panel small,
+.lab-content small {
+  font-size: 0.78rem;
+  color: #4c6042;
+}
+.guide-actions,
+.lab-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.guide-link {
+  min-height: 44px;
+  text-decoration: underline;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.campus-map {
+  background-color: #eaf0df;
+  background-image: radial-gradient(#adc296 1px, transparent 1px);
+  background-size: 15px 15px;
+}
+.plaza {
+  display: table;
+  margin: 0 auto 1.25rem;
+  border-radius: 2rem;
+  padding: 0.45rem 1rem;
+  background: #324b27;
+  color: white;
+  font-weight: 750;
+}
+.room-card {
+  text-align: left;
+  min-height: 5rem;
+  box-shadow: 0 3px 0 #b6c2a5;
+}
+.room-card span {
+  flex: 1;
+}
+.room-card small,
+.room-card strong {
+  display: block;
+}
+.room-card small {
+  font-size: 0.78rem;
+}
+.room-card strong {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+.notebook {
+  margin-top: 0.7rem;
+}
+.notebook summary,
+.lab-content summary {
+  cursor: pointer;
+  font-weight: 750;
+  min-height: 44px;
+  align-content: center;
+}
+.notebook svg,
+.lab-content summary svg {
+  display: inline;
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+.notebook ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+.notebook li,
+.notebook p,
+.notebook h3,
+.book,
+.lab-content section {
+  margin: 0.65rem 0;
+}
+.book {
+  border-top: 1px solid var(--color-line);
+}
+.refuge {
+  margin: 1rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: #ece5f2;
+  color: #45385a;
+}
+.choice[aria-pressed='true'] {
+  background: #dfedc8;
+  border-color: #67834d;
+}
+.choice:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.lab-content {
+  display: grid;
+  gap: 0.7rem;
+}
+.instrument {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: #eaf0df;
+  font-weight: 700;
+}
+.instrument span {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.instrument input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #47691d;
+  min-height: 32px;
+}
+.instrument output {
+  font-size: 1.4rem;
+  font-family: var(--font-display);
+}
+.speech {
+  padding: 0.8rem;
+  border-left: 3px solid #708948;
+  background: #f2f4e9;
+  margin: 0.6rem 0;
+}
+.lab-content details {
+  border-top: 1px dashed #a6b19b;
+}
+@media (max-width: 35rem) {
+  .guide-panel img {
+    width: 42px;
+  }
+  .guide-panel {
+    gap: 0.6rem;
+  }
+  .guide-panel > div:first-of-type {
+    flex-basis: 11rem;
+  }
+}
+.meter {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  height: 1.7rem;
+}
+.meter i {
+  flex: 1;
+  height: 50%;
+  background: #c2ceb5;
+  border-radius: 3px;
+}
+.meter .lit {
+  background: #455f33;
+}
+.meter-quimica i {
+  height: 80%;
+  border-radius: 3px 3px 7px 7px;
+}
+.meter-quimica .lit {
+  background: #9c632c;
+}
+.meter-computacao i {
+  max-width: 1.4rem;
+  height: 1.4rem;
+  border: 2px solid #57794f;
+  border-radius: 50%;
+  background: #e6eee0;
+}
+.meter-computacao .lit {
+  background: #618448;
+}
+.plaza {
+  position: relative;
+}
+.plaza:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: 1.25rem;
+  border-left: 2px dashed #758b64;
+}
