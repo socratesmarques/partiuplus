@@ -1,6 +1,6 @@
 # Guia de contribuição do Partiu+
 
-Este guia vale para todo o repositório. Consulte o [README.md](README.md) para conhecer as decisões de produto, a stack, o roadmap e as ideias em avaliação. A entrega inicial inclui os dois documentos. A implementação começa em uma tarefa própria.
+Este guia vale para todo o repositório. Consulte o [README.md](README.md) para conhecer as decisões de produto, a stack, o roadmap, as ideias em avaliação e os comandos de execução e teste.
 
 ## Escopo e organização
 
