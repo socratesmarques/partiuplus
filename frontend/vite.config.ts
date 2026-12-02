@@ -36,6 +36,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        skipWaiting: true,
+        clientsClaim: true,
         importScripts: ['/avisos.js'],
         globPatterns: ['**/*.{js,css,html,png,webp,woff2,webmanifest}'],
         navigateFallbackDenylist: [/^\/api(?:\/|$)/],

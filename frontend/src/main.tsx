@@ -15,4 +15,19 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 )
 
-if (import.meta.env.PROD) registerSW()
+if (import.meta.env.PROD) {
+  registerSW({
+    onRegisteredSW(_url, registration) {
+      if (!registration) return
+      function checkForUpdate() {
+        if (document.visibilityState === 'visible' && navigator.onLine) {
+          // Uma falha de rede pode aguardar a próxima verificação.
+          void registration?.update().catch(() => {})
+        }
+      }
+      document.addEventListener('visibilitychange', checkForUpdate)
+      window.addEventListener('online', checkForUpdate)
+      window.setInterval(checkForUpdate, 5 * 60_000)
+    },
+  })
+}

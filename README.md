@@ -6,7 +6,7 @@ O Partiu+ é uma plataforma educacional gamificada para estudantes do Partiu IF,
 
 ## Estado do projeto
 
-A versão **1.0.0** reúne o percurso individual do estudante e uma missão em dupla no mesmo dispositivo. O guia do LSD pode ser pulado e reaberto. O catálogo tem nove desafios em rodízio, com dicas, novas tentativas e XP pela primeira conclusão do dia. Cada 100 XP acrescentam um nível. Ao atualizar a versão anterior, as novas atividades entram no rodízio a partir do dia seguinte, no horário do Ceará.
+A versão **1.0.1** reúne o percurso individual do estudante e uma missão em dupla no mesmo dispositivo. O guia do LSD pode ser pulado e reaberto. O catálogo tem nove desafios em rodízio, com dicas, novas tentativas e XP pela primeira conclusão do dia. Cada 100 XP acrescentam um nível. Ao atualizar a versão anterior, as novas atividades entram no rodízio a partir do dia seguinte, no horário do Ceará.
 
 Na praça do campus, entre nos três laboratórios. Ajuste o tempo de viagem de um carrinho, a concentração de uma solução ou o tamanho de um painel de bits. Converse com os docentes fictícios, resolva suas perguntas e examine os objetos para completar o caderno de selos e curiosidades. A biblioteca acompanha os experimentos com leituras curtas. No refúgio, cada ficha conquistada em um laboratório pode ser trocada por sua decoração. A missão em dupla alterna dois participantes no mesmo aparelho e concede a medalha de cooperação.
 
@@ -85,6 +85,7 @@ O teste de aceitação em `tests/browser/check_journey.py` usa Playwright para P
 | --- | --- |
 | 0.1.0 | Base técnica, PWA, estação de missões, desafios diários e progresso individual. |
 | 1.0.0 | Guia opcional, ampliação do catálogo, mapa com três laboratórios, salas em RPG, segredos, biblioteca, avatares, refúgio, fichas fictícias, missão em dupla e avisos por adesão. |
+| 1.0.1 | Atualização da PWA em abas abertas, com preservação do progresso local. |
 | Piloto no IFCE Campus Maranguape | Pendente de revisão pedagógica, de acessibilidade e de privacidade com a instituição e de testes em aparelhos da comunidade. |
 
 A logo definitiva e a participação de professores reais dependem de decisões futuras. Os personagens e espaços desta versão são ficcionais.
